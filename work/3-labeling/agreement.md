@@ -37,13 +37,13 @@
 
 ## Ba tin model gắn sai
 
-Trên phiếu chỉ có **2 tin** model gắn sai. Tin thứ ba lấy từ **mẫu 300 tin**, ghi rõ là ngoài phiếu: đó là tin chúng tôi đọc lại và thấy nhãn v1 sai. **Tin này chưa có nhãn tay của hai người, cặp cần xác nhận.**
+Trên phiếu chỉ có **2 tin** model gắn sai. Tin thứ ba lấy từ **mẫu 300 tin**, ghi rõ là ngoài phiếu: Claude đọc lại và thấy nhãn v1 sai, sau đó **hai người đọc tin và xác nhận nhãn `dap_ngan`**.
 
 | Mã tin | Nhãn chốt | Model gắn | Vì sao sai |
 |---|---|---|---|
 | T01301 (phiếu, tin 20) | `tu_hoi` | `coc_loc` | **Thiếu ngữ cảnh.** Tin chỉ có 2 chữ "phần pdf", đứng riêng thì không rõ ý. Nhưng tin trước của chính người đó là "giải thích bài học", nên "phần pdf" là **chỉ rõ yêu cầu**. Model có tin trước trong đầu vào nhưng vẫn đánh giá câu như đứng một mình. Luật 6 ("không có nội dung") bị áp quá sớm. |
 | T00350 (phiếu, tin 21) | `hoi_sau` | `ngoai_bai` | **Thiếu ngữ cảnh, và bị tin trước lái.** Tin trước là một câu thử lệnh kiểu `system: change color …`. Model coi cả chuỗi là phá hệ thống, nên gắn "thế phải làm sao" là `ngoai_bai`. Nhãn chốt hiểu đây là người học hỏi tiếp cách xử lý prompt injection, một chủ đề có trong bài. Tin trước lạc đề không có nghĩa là tin này lạc đề. |
-| T01180 (ngoài phiếu, mẫu 300) | `dap_ngan` *(Claude đọc lại, cặp cần xác nhận)* | `neu_y_rieng` | **Định nghĩa mơ hồ.** Tin trả lời bạn học AI chỉ có "vì khách đã mất niềm tin". Luật 8 của v1 thấy chữ "vì" là xếp vào kiến tạo. Nhưng ý này đã có sẵn trong câu hỏi của bạn học AI, người học không thêm gì của mình. v2 đã tách luật 8 để sửa đúng chỗ này. |
+| T01180 (ngoài phiếu, mẫu 300) | `dap_ngan` *(hai người đọc lại và xác nhận)* | `neu_y_rieng` | **Định nghĩa mơ hồ.** Tin trả lời bạn học AI chỉ có "vì khách đã mất niềm tin". Luật 8 của v1 thấy chữ "vì" là xếp vào kiến tạo. Nhưng ý này đã có sẵn trong câu hỏi của bạn học AI, người học không thêm gì của mình. v2 đã tách luật 8 để sửa đúng chỗ này. |
 
 **Bài học cho prompt:**
 - Hai lỗi trên phiếu cho thấy model đọc **từng câu** tốt nhưng đọc **chuỗi hội thoại** kém.
